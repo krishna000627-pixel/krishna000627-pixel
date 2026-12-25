@@ -1,10 +1,39 @@
-# Krishna Tiwari
+<div align="center">
+
+<!-- Header Banner (capsule-render) -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1020,50:1A1B27,100:24283B&height=210&section=header&text=Krishna%20Tiwari&fontSize=56&fontColor=C0CAF5&fontAlignY=38&desc=Android%20Builder%20%E2%80%A2%20Independent%20AI%20Safety%20Researcher%20%E2%80%A2%20Harda%2C%20MP%2C%20India&descSize=17&descColor=7AA2F7&descAlignY=62&animation=fadeIn" width="100%" alt="Krishna Tiwari header banner" />
+
+<!-- Typing animation (readme-typing-svg) -->
+<a href="https://github.com/krishna000627-pixel">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=900&color=7AA2F7&center=true&vCenter=true&multiline=false&width=680&height=42&lines=No+laptop+%E2%80%94+building+%26+shipping+Android+apps+from+a+phone;Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Material+3+%E2%80%A2+GitHub+Actions;Non-root+automation%2C+focus+systems+%26+offline-first+tools;Exploring+compositional+AI+safety+%26+multi-agent+alignment" alt="Typing animation" />
+</a>
+
+<br />
+
+<!-- Quick links -->
+<a href="https://portfolio-six-cyan-33.vercel.app">
+  <img src="https://img.shields.io/badge/Portfolio-1A1B27?style=for-the-badge&logo=vercel&logoColor=7AA2F7" alt="Portfolio" />
+</a>
+<a href="https://llmarchitecturalboundaries.vercel.app">
+  <img src="https://img.shields.io/badge/Research_Site-1A1B27?style=for-the-badge&logo=readthedocs&logoColor=BB9AF7" alt="Research Site" />
+</a>
+<a href="https://orcid.org/0009-0005-4562-8883">
+  <img src="https://img.shields.io/badge/ORCID-0009--0005--4562--8883-1A1B27?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID" />
+</a>
+<a href="https://doi.org/10.5281/zenodo.25164032">
+  <img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25164032-1A1B27?style=for-the-badge&logo=zenodo&logoColor=7DCFFF" alt="DOI" />
+</a>
+<img src="https://komarev.com/ghpvc/?username=krishna000627-pixel&style=for-the-badge&color=7AA2F7&labelColor=1A1B27&label=VIEWS" alt="Profile views" />
+
+</div>
+
+---
 
 I'm a developer from Harda, Madhya Pradesh, India. I don't have a laptop, so everything below was written on a phone in Termux and built/signed by GitHub Actions. I install the APKs on that same phone (4 GB RAM) and use them daily — which keeps the feature lists honest. If a feature is mentioned here, I probably got annoyed by its absence and added it myself.
 
 Most of what I build is Android apps around focus, blocking and local-first tools, all without root. I also write about LLM safety.
 
-## Main projects
+## 📱 Main projects
 
 ### [QuestBlock](https://github.com/krishna000627-pixel/questblock) · [latest release](https://github.com/krishna000627-pixel/questblock/releases/latest)
 
@@ -62,16 +91,39 @@ Auto-replies to WhatsApp notifications with AI, without opening WhatsApp.
 
 Kotlin. Built and released from Termux with the same setup/release scripts as QuestBlock.
 
-## Research
+## 🔬 Research
 
 **[Safe in Isolation, Unsafe in Composition](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries)** is a preprint I wrote on a hole in how LLMs are safety-tested: a harmful request refused outright will often be complied with when the same task is split across several agents, because each piece looks harmless on its own. In my tests, monolithic prompts were refused 93.3% of the time; split three ways across agents, they were refused 0.0% of the time. The paper formalises that decomposition, proposes splitting a trusted harness from an untrusted orchestrator as a defense, and includes a small Python evaluation harness (`eval/`) that runs a dry-run depth sweep with no API keys.
 
 [Paper repo](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries) · [Interactive site](https://llmarchitecturalboundaries.vercel.app) · [PDF](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries/releases/latest/download/Safe_in_Isolation_Unsafe_in_Composition_Preprint.pdf) · [DOI](https://doi.org/10.5281/zenodo.25164032) · [ORCID](https://orcid.org/0009-0005-4562-8883)
 
-## Smaller things
+## 🌐 Smaller things
 
 - **[SleepTimer](https://github.com/krishna000627-pixel/sleeptime)** — offline sleep timer: fades audio out, pauses playback, optionally locks the screen, shake the phone to add five minutes. No accounts, ads, trackers or network.
 - **[App Hub](https://github.com/krishna000627-pixel/apphub)** — the Android app that manages the phone-only build loop behind most of the above: build history, error cards, Termux release scripts.
 - **[Portfolio](https://portfolio-six-cyan-33.vercel.app)** · **[LocalLift](https://locallift-psi.vercel.app)** · **[wrkd](https://wrkd-one.vercel.app)** — the web side: this portfolio, small-business sites with a lead setup, and a small homework utility.
 
+## 🛠️ Tech stack
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,java,ts,js,html,css,git,githubactions,vercel&theme=dark" alt="Tech stack icons" />
+</div>
+
 Stack-wise: Kotlin + Jetpack Compose and GitHub Actions for the apps, HTML/CSS/JS when something is a website instead of an app, and LaTeX plus a bit of Python for the paper.
+
+## 📊 GitHub stats
+
+<div align="center">
+  <img height="180" src="https://github-readme-stats.vercel.app/api?username=krishna000627-pixel&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1A1B27&title_color=7AA2F7&icon_color=BB9AF7&text_color=C0CAF5" alt="GitHub stats" />
+  &nbsp;
+  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=krishna000627-pixel&layout=compact&theme=tokyonight&hide_border=true&bg_color=1A1B27&title_color=7AA2F7&text_color=C0CAF5&langs_count=8" alt="Top languages" />
+  <br /><br />
+  <img src="https://streak-stats.demolab.com?user=krishna000627-pixel&theme=tokyonight&hide_border=true&background=1A1B27&ring=7AA2F7&fire=F97316&currStreakLabel=BB9AF7&sideLabels=C0CAF5&currStreakNum=C0CAF5&sideNums=C0CAF5&dates=7DCFFF" alt="GitHub streak stats" />
+</div>
+
+---
+
+<div align="center">
+  <sub>Built on a phone. Shipped via GitHub Actions. Always experimenting.</sub>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:24283B,50:1A1B27,100:0B1020&height=110&section=footer" width="100%" alt="Footer wave" />
+</div>
