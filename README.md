@@ -121,6 +121,40 @@ Stack-wise: Kotlin + Jetpack Compose and GitHub Actions for the apps, HTML/CSS/J
   <img src="https://streak-stats.demolab.com?user=krishna000627-pixel&theme=tokyonight&hide_border=true&background=1A1B27&ring=7AA2F7&fire=F97316&currStreakLabel=BB9AF7&sideLabels=C0CAF5&currStreakNum=C0CAF5&sideNums=C0CAF5&dates=7DCFFF" alt="GitHub streak stats" />
 </div>
 
+## 📌 Featured repos
+
+<div align="center">
+  <a href="https://github.com/krishna000627-pixel/questblock">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=krishna000627-pixel&repo=questblock&theme=tokyonight&hide_border=true&bg_color=1A1B27&title_color=7AA2F7&text_color=C0CAF5&icon_color=BB9AF7" alt="QuestBlock repo card" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/krishna000627-pixel/LLMarchitecturalboundaries">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=krishna000627-pixel&repo=LLMarchitecturalboundaries&theme=tokyonight&hide_border=true&bg_color=1A1B27&title_color=7AA2F7&text_color=C0CAF5&icon_color=BB9AF7" alt="Research repo card" />
+  </a>
+</div>
+
+## 📈 Activity
+
+<div align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=krishna000627-pixel&theme=tokyonight" alt="Profile activity summary" />
+</div>
+
+## 💬 Random quote
+
+<div align="center">
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random quote" />
+</div>
+
+## 🐍 Contribution snake
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna000627-pixel/krishna000627-pixel/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishna000627-pixel/krishna000627-pixel/output/github-contribution-grid-snake.svg" />
+    <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/krishna000627-pixel/krishna000627-pixel/output/github-contribution-grid-snake.svg" />
+  </picture>
+</div>
+
 ---
 
 <div align="center">
