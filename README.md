@@ -1,29 +1,77 @@
 # Krishna Tiwari
 
-I'm a developer from Harda, Madhya Pradesh, India. I don't have a laptop, so everything here is written on my phone in Termux and built/signed by GitHub Actions. I install the APKs on the same phone (4 GB RAM) and actually use them, which keeps the feature list honest — if something's in the app, I probably got annoyed by its absence myself.
+I'm a developer from Harda, Madhya Pradesh, India. I don't have a laptop, so everything below was written on a phone in Termux and built/signed by GitHub Actions. I install the APKs on that same phone (4 GB RAM) and use them daily — which keeps the feature lists honest. If a feature is mentioned here, I probably got annoyed by its absence and added it myself.
 
-Most of my projects are Android apps around focus, blocking, and doing things without root. I also write about LLM safety on the side.
+Most of what I build is Android apps around focus, blocking and local-first tools, all without root. I also write about LLM safety.
 
-## Projects
+## Main projects
 
-- **[QuestBlock](https://github.com/krishna000627-pixel/questblock)** — finish real-world quests to earn coins, spend coins to unlock blocked apps. YouTube study gate and Shorts/Reels blocking included. Kotlin, Jetpack Compose, Room.
-- **[Focus Brick](https://github.com/krishna000627-pixel/focus-brick)** — a deliberately strict launcher/Pomodoro blocker. Apps are blocked unless allowed, focus sessions can't be paused, and strict mode is behind a PIN.
-- **[FlowNode](https://github.com/krishna000627-pixel/FlowNode)** — non-root automation built from small nodes (SMS triggers, notification replies, device actions), in the spirit of Tasker/n8n but for a phone.
-- **[SwarKatha](https://github.com/krishna000627-pixel/swarkatha)** — Hindi audiobook player that uses on-device text-to-speech with separate narrator/male/female voices and a read-along transcript.
-- **[Aria Reply](https://github.com/krishna000627-pixel/whatsapp-autoresponder)** — auto-replies to WhatsApp notifications using Groq/Gemini, with per-chat context and contact/group filters.
-- **[SleepTimer](https://github.com/krishna000627-pixel/sleeptime)** — tiny offline sleep timer: fades audio out, pauses playback, locks the screen. Shake the phone to add five minutes.
+### [QuestBlock](https://github.com/krishna000627-pixel/questblock) · [latest release](https://github.com/krishna000627-pixel/questblock/releases/latest)
+
+Screen time you earn. Finish real-world quests to earn XP and coins, then spend coins to unlock the apps you blocked.
+
+- Six quest types (daily, weekly, one-time, multi-day challenges, step-by-step routines, timed focus) with XP, coins, ranks, streaks and badges.
+- Blocker for apps, websites and Shorts/Reels via an accessibility overlay: per-app coin pricing, daily limits and lock schedules. Rules can't be loosened until midnight, and Strict mode bounces you out of QuestBlock's own settings pages.
+- A YouTube gate that tries to tell study videos from fun ones — study is free, entertainment costs coins, and unfinished chapters get a study-first prompt.
+- School stuff I built for myself: homework tracker, attendance (school + coaching), chapter tracking and marks for MT 1 through MT 3.
+- 30+ themes, a mode that turns the whole app into a working Termux-style terminal, and an optional built-in minimal launcher (SmarterPhone) with a music/audiobook player (Walkman).
+
+Kotlin, Jetpack Compose, Hilt, Room. About 176 Kotlin files; my own README in the repo goes into considerably more detail than it should.
+
+### [Focus Brick](https://github.com/krishna000627-pixel/focus-brick) · [latest release](https://github.com/krishna000627-pixel/focus-brick/releases/latest)
+
+The stricter, simpler sibling of QuestBlock: a dumb-phone launcher for people who keep unlocking their own blocker apps.
+
+- Default-deny: only apps you mark **Allowed** open from the home screen. Dialer, keyboard, system UI and permission screens are always allowed, so you can't lock yourself out of the phone itself.
+- Pomodoro focus sessions where there is no pause and no paid unlock — you finish the session or you don't use the app.
+- Outside a session, blocked apps can be borrowed for 10 minutes by spending coins earned from habits, to-dos and finished sessions.
+- Strict mode, the settings window (2 minutes) and emergency exit (5 minutes) are all behind a PIN. An optional permission lets the blocker switch its own accessibility service back on if something turns it off.
+
+Kotlin, Jetpack Compose, Room, DataStore. Personal/hobby project — deliberately not trying to be Play Store policy-friendly.
+
+### [FlowNode](https://github.com/krishna000627-pixel/FlowNode) · [latest release](https://github.com/krishna000627-pixel/FlowNode/releases/latest)
+
+Workflow automation for a phone, built from small nodes like n8n/Tasker, but with no root, no ADB and no Shizuku.
+
+- 110 nodes across 7 categories: triggers, logic, data/files/crypto, messaging & AI, device control, UI/accessibility, and web/n8n integrations.
+- An incoming SMS can find-my-phone alarm the device, turn the torch on, or text back the battery level and GPS location.
+- WhatsApp notifications can be answered directly with an AI node, using `RemoteInput` — the other app never has to open.
+- A reliability hub that checks all 17 special permissions these nodes need (notification access, accessibility, overlay, exact alarms…) and links straight to the right Android settings page when one is missing. Most "my automation stopped working" problems are one of those toggles.
+
+Kotlin, Jetpack Compose.
+
+### [SwarKatha](https://github.com/krishna000627-pixel/swarkatha) · [latest release](https://github.com/krishna000627-pixel/swarkatha/releases/latest)
+
+Hindi audiobook player for Divya Amar Academy, narrated entirely on-device with Android's built-in text-to-speech.
+
+- Chapters are `ch_XXX.json` packs where each line is tagged Narrator, Male or Female — each voice has its own picker, speed and pitch.
+- Read-along transcript that follows the narration; tap a line to jump to it.
+- Looping background music per mood (calm / tense / battle) plus sound-effect cues, all from local files.
+- Import a pack once and it stays in app storage. The manifest doesn't even declare an internet permission, and it runs fine on my 4 GB phone because the voices are the phone's offline TTS, not streamed audio.
+
+Kotlin, Jetpack Compose.
+
+### [Aria Reply](https://github.com/krishna000627-pixel/whatsapp-autoresponder) · [latest release](https://github.com/krishna000627-pixel/whatsapp-autoresponder/releases/latest)
+
+Auto-replies to WhatsApp notifications with AI, without opening WhatsApp.
+
+- Pipeline per notification: dedupe → resolve the sender → contact/group filters → merge bursts into one reply → per-chat context → Groq or Gemini → reply delivered through `RemoteInput`.
+- Groq (default model `openai/gpt-oss-120b`) or Gemini (`gemini-2.5-flash`), selectable in the app; API keys are stored encrypted on the device.
+- A test-notification button runs the whole pipeline on a fake notification, so you can check it before trusting it with real chats.
+- Fair warning, written in its README too: message text goes to whichever AI provider you configure. Filter out any chat you don't want that to happen to.
+
+Kotlin. Built and released from Termux with the same setup/release scripts as QuestBlock.
 
 ## Research
 
-**[Safe in Isolation, Unsafe in Composition](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries)** is a preprint I wrote on how aligned LLMs can refuse a harmful request outright but still comply when the same request is split across multiple agents/tasks. Short version of the result: monolithic prompts were refused 93.3% of the time in my tests; split three ways, they weren't refused at all. It also proposes a defense (splitting the trusted harness from the untrusted orchestrator) and a small evaluation protocol for checking this without using real harmful payloads.
+**[Safe in Isolation, Unsafe in Composition](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries)** is a preprint I wrote on a hole in how LLMs are safety-tested: a harmful request refused outright will often be complied with when the same task is split across several agents, because each piece looks harmless on its own. In my tests, monolithic prompts were refused 93.3% of the time; split three ways across agents, they were refused 0.0% of the time. The paper formalises that decomposition, proposes splitting a trusted harness from an untrusted orchestrator as a defense, and includes a small Python evaluation harness (`eval/`) that runs a dry-run depth sweep with no API keys.
 
-[Read the paper](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries) · [Interactive site](https://llmarchitecturalboundaries.vercel.app) · [PDF](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries/releases/latest/download/Safe_in_Isolation_Unsafe_in_Composition_Preprint.pdf) · [DOI](https://doi.org/10.5281/zenodo.25164032) · [ORCID](https://orcid.org/0009-0005-4562-8883)
+[Paper repo](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries) · [Interactive site](https://llmarchitecturalboundaries.vercel.app) · [PDF](https://github.com/krishna000627-pixel/LLMarchitecturalboundaries/releases/latest/download/Safe_in_Isolation_Unsafe_in_Composition_Preprint.pdf) · [DOI](https://doi.org/10.5281/zenodo.25164032) · [ORCID](https://orcid.org/0009-0005-4562-8883)
 
-## Other stuff
+## Smaller things
 
-- [Portfolio](https://portfolio-six-cyan-33.vercel.app) — the apps above, presented a bit more nicely
-- [LocalLift](https://locallift-psi.vercel.app) — small-business sites I made with a local contact/lead setup
-- [wrkd](https://wrkd-one.vercel.app) — a small homework utility, mostly an excuse to ship something web-based quickly
-- [App Hub](https://github.com/krishna000627-pixel/apphub) — the little build/sign/install helper behind the phone-only workflow
+- **[SleepTimer](https://github.com/krishna000627-pixel/sleeptime)** — offline sleep timer: fades audio out, pauses playback, optionally locks the screen, shake the phone to add five minutes. No accounts, ads, trackers or network.
+- **[App Hub](https://github.com/krishna000627-pixel/apphub)** — the Android app that manages the phone-only build loop behind most of the above: build history, error cards, Termux release scripts.
+- **[Portfolio](https://portfolio-six-cyan-33.vercel.app)** · **[LocalLift](https://locallift-psi.vercel.app)** · **[wrkd](https://wrkd-one.vercel.app)** — the web side: this portfolio, small-business sites with a lead setup, and a small homework utility.
 
-Stack-wise it's mostly Kotlin + Jetpack Compose and GitHub Actions, with HTML/CSS/JS when something is a website instead of an app, and LaTeX for the paper.
+Stack-wise: Kotlin + Jetpack Compose and GitHub Actions for the apps, HTML/CSS/JS when something is a website instead of an app, and LaTeX plus a bit of Python for the paper.
